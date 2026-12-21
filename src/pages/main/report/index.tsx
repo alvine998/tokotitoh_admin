@@ -3,7 +3,7 @@ import Input from "@/components/Input";
 import Modal, { useModal } from "@/components/Modal";
 import { CustomTableStyle } from "@/components/table/CustomTableStyle";
 import { CONFIG } from "@/config";
-import { queryToUrlSearchParams } from "@/utils";
+import { getApiPagination, queryToUrlSearchParams } from "@/utils";
 import axios from "axios";
 import {
   ReplyIcon,
@@ -19,9 +19,10 @@ import Swal from "sweetalert2";
 export async function getServerSideProps(context: any) {
   try {
     const { page, size, search } = context.query;
+    const pagination = getApiPagination(page, size);
     const result = await axios.get(
       CONFIG.base_url_api +
-        `/reports?pagination=true&page=${+page - 1}&size=${size || 10}&search=${
+        `/reports?pagination=true&page=${pagination.page}&size=${pagination.size}&search=${
           search || ""
         }`,
       {

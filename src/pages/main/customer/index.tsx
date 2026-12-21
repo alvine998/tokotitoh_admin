@@ -1,5 +1,5 @@
 import { CONFIG } from "@/config";
-import { queryToUrlSearchParams } from "@/utils";
+import { getApiPagination, queryToUrlSearchParams } from "@/utils";
 import axios from "axios";
 import { getCookie } from "cookies-next";
 import {
@@ -16,22 +16,11 @@ export async function getServerSideProps(context: any) {
   try {
     const { req, res } = context;
     const { page, size, search } = context.query;
-    const requestedPage = Number(page);
-    const requestedSize = Number(size);
-    const currentPage =
-      Number.isSafeInteger(requestedPage) && requestedPage > 0
-        ? requestedPage
-        : 1;
-    const pageSize =
-      Number.isSafeInteger(requestedSize) &&
-      requestedSize >= 1 &&
-      requestedSize <= 200
-        ? requestedSize
-        : 10;
+    const pagination = getApiPagination(page, size);
     const result = await axios.get(
       CONFIG.base_url_api +
-        `/users?pagination=true&role=customer&page=${currentPage - 1}` +
-        `&size=${pageSize}&search=${search || ""}`,
+        `/users?pagination=true&role=customer&page=${pagination.page}` +
+        `&size=${pagination.size}&search=${search || ""}`,
       {
         headers: {
           "bearer-token": "tokotitohapi",

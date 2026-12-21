@@ -5,35 +5,34 @@ import { getCookie } from 'cookies-next';
 import { BarChart3, Building2, FileText, FolderOpen, NewspaperIcon, Users } from 'lucide-react';
 import React from 'react'
 
-export async function getServerSideProps(context: any) {
+export async function getServerSideProps() {
     try {
-        const { page, size } = context.query;
         const [brands, categories, reports, users, ads] = await Promise.all([
-            axios.get(CONFIG.base_url_api + `/brands?page=0&size=${size || 999999}`, {
+            axios.get(CONFIG.base_url_api + `/brands?page=0&size=1`, {
                 headers: {
                     "bearer-token": "tokotitohapi",
                     "x-partner-code": "id.marketplace.tokotitoh"
                 }
             }),
-            axios.get(CONFIG.base_url_api + `/categories?page=0&size=${size || 999999}`, {
+            axios.get(CONFIG.base_url_api + `/categories?page=0&size=1`, {
                 headers: {
                     "bearer-token": "tokotitohapi",
                     "x-partner-code": "id.marketplace.tokotitoh"
                 }
             }),
-            axios.get(CONFIG.base_url_api + `/reports?page=0&size=${size || 999999}`, {
+            axios.get(CONFIG.base_url_api + `/reports?page=0&size=1`, {
                 headers: {
                     "bearer-token": "tokotitohapi",
                     "x-partner-code": "id.marketplace.tokotitoh"
                 }
             }),
-            axios.get(CONFIG.base_url_api + `/users?role=customer&page=0&size=${size || 999999}`, {
+            axios.get(CONFIG.base_url_api + `/users?role=customer&page=0&size=1`, {
                 headers: {
                     "bearer-token": "tokotitohapi",
                     "x-partner-code": "id.marketplace.tokotitoh"
                 }
             }),
-            axios.get(CONFIG.base_url_api + `/ads?status=1&page=0&size=${size || 999999}`, {
+            axios.get(CONFIG.base_url_api + `/ads?status=1&page=0&size=1`, {
                 headers: {
                     "bearer-token": "tokotitohapi",
                     "x-partner-code": "id.marketplace.tokotitoh"

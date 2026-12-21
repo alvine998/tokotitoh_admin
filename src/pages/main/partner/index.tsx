@@ -4,7 +4,7 @@ import Modal, { useModal } from '@/components/Modal'
 import { CustomTableStyle } from '@/components/table/CustomTableStyle'
 import { CONFIG } from '@/config'
 import { storage } from '@/config/firebase'
-import { queryToUrlSearchParams } from '@/utils'
+import { getApiPagination, queryToUrlSearchParams } from '@/utils'
 import axios from 'axios'
 import { getDownloadURL, ref, uploadBytesResumable } from 'firebase/storage'
 import { PencilIcon, PlusIcon, SaveAllIcon, Search, Trash2Icon, TrashIcon } from 'lucide-react'
@@ -17,7 +17,8 @@ import Swal from 'sweetalert2'
 export async function getServerSideProps(context: any) {
     try {
         const { page, size } = context.query;
-        const result = await axios.get(CONFIG.base_url_api + `/partners?pagination=true&page=${+page - 1}&size=${size || 10}`, {
+        const pagination = getApiPagination(page, size);
+        const result = await axios.get(CONFIG.base_url_api + `/partners?pagination=true&page=${pagination.page}&size=${pagination.size}`, {
             headers: { "bearer-token": "tokotitohapi" }
         })
         return {

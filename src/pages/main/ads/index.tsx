@@ -1,6 +1,6 @@
 import { CustomTableStyle } from "@/components/table/CustomTableStyle";
 import { CONFIG } from "@/config";
-import { toMoney } from "@/utils";
+import { getApiPagination, toMoney } from "@/utils";
 import axios from "axios";
 import { EyeIcon, Search } from "lucide-react";
 import { useRouter } from "next/router";
@@ -10,9 +10,10 @@ import DataTable from "react-data-table-component";
 export async function getServerSideProps(context: any) {
   try {
     const { page, size, search } = context.query;
+    const pagination = getApiPagination(page, size);
     const result = await axios.get(
       CONFIG.base_url_api +
-        `/ads?pagination=true&page=${+page - 1}&size=${size || 10}&search=${search || ""}`,
+        `/ads?pagination=true&page=${pagination.page}&size=${pagination.size}&search=${search || ""}`,
       {
         headers: {
           "bearer-token": "tokotitohapi",

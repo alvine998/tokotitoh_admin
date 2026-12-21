@@ -5,7 +5,7 @@ import { CustomTableStyle } from "@/components/table/CustomTableStyle";
 import PropertyTabs from "@/components/tabs/PropertyTabs";
 import { CONFIG } from "@/config";
 import { storage } from "@/config/firebase";
-import { queryToUrlSearchParams } from "@/utils";
+import { getApiPagination, queryToUrlSearchParams } from "@/utils";
 import axios from "axios";
 import { getDownloadURL, ref, uploadBytesResumable } from "firebase/storage";
 import {
@@ -26,11 +26,11 @@ export async function getServerSideProps(context: any) {
   try {
     const { page, size, search } = context.query;
     const { id } = context.params;
+    const pagination = getApiPagination(page, size);
     const result = await axios.get(
       CONFIG.base_url_api +
-        `/brands?pagination=true&category_id=${id}&page=${
-          +page - 1
-        }&size=${size || 10}&search=${search || ""}`,
+        `/brands?pagination=true&category_id=${id}&page=${pagination.page}` +
+        `&size=${pagination.size}&search=${search || ""}`,
       {
         headers: {
           "bearer-token": "tokotitohapi",
