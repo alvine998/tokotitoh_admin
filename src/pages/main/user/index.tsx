@@ -22,11 +22,22 @@ import Swal from "sweetalert2";
 export async function getServerSideProps(context: any) {
   try {
     const { page, size, search } = context.query;
+    const requestedPage = Number(page);
+    const requestedSize = Number(size);
+    const currentPage =
+      Number.isSafeInteger(requestedPage) && requestedPage > 0
+        ? requestedPage
+        : 1;
+    const pageSize =
+      Number.isSafeInteger(requestedSize) &&
+      requestedSize >= 1 &&
+      requestedSize <= 200
+        ? requestedSize
+        : 10;
     const result = await axios.get(
       CONFIG.base_url_api +
-        `/users?pagination=true&role=super_admin,admin&page=${+page - 1}&size=${
-          size || 10
-        }&search=${search || ""}`,
+        `/users?pagination=true&role=super_admin,admin&page=${currentPage - 1}` +
+        `&size=${pageSize}&search=${search || ""}`,
       {
         headers: {
           "bearer-token": "tokotitohapi",
