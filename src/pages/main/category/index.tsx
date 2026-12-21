@@ -110,7 +110,7 @@ export default function Category({ table }: any) {
         {
             name: "Ikon",
             sortable: true,
-            selector: (row: any) => row?.icon ? <Image alt='icon' src={row?.icon} width={300} height={300} layout='relative' className='w-[100px] h-[100px] m-2' /> : "-"
+            selector: (row: any) => row?.icon ? <Image alt='icon' src={row?.icon} width={100} height={100} sizes='100px' loading='lazy' className='w-[100px] h-[100px] m-2' /> : "-"
         },
         {
             name: "Aksi",

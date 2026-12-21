@@ -217,7 +217,7 @@ export default function Detail({ detail }: any) {
               alt="Foto utama"
               src={images[0]}
               fill
-              priority
+              preload
               sizes="(max-width: 640px) 100vw, 800px"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
@@ -244,7 +244,8 @@ export default function Detail({ detail }: any) {
                     alt={`Thumbnail ${index + 1}`}
                     src={url}
                     fill
-                    sizes="(max-width: 640px) 25vw, 120px"
+                    sizes="(max-width: 640px) 25vw, (max-width: 768px) 16.67vw, 120px"
+                    loading="lazy"
                     className="object-cover"
                   />
                 </button>
@@ -291,8 +292,8 @@ export default function Detail({ detail }: any) {
               src={images[lightbox]}
               width={1200}
               height={900}
-              sizes="100vw"
-              priority
+              sizes="(max-width: 896px) calc(100vw - 2rem), 896px"
+              loading="eager"
               className="max-w-full max-h-[85vh] object-contain rounded-lg"
             />
           </div>

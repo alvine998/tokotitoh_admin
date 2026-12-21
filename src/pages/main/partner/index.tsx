@@ -160,7 +160,7 @@ export default function Partner({ table }: any) {
             name: "Logo",
             sortable: true,
             cell: (row: any) => row?.logo ? (
-                <Image alt='logo' src={row?.logo} width={300} height={300} layout='relative' className='w-[100px] h-[100px] m-2 rounded-lg object-cover' />
+                <Image alt='logo' src={row?.logo} width={100} height={100} sizes='100px' loading='lazy' className='w-[100px] h-[100px] m-2 rounded-lg object-cover' />
             ) : (
                 <span className="text-gray-400">-</span>
             )

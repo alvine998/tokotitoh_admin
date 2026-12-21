@@ -90,6 +90,7 @@ export default function PropertyRoom({ id, detail, table }: any) {
             src={row?.image}
             width={48}
             height={48}
+            loading="lazy"
             className="w-12 h-12 rounded-lg object-cover m-1"
           />
         ) : (
